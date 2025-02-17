@@ -11,7 +11,24 @@ HF 😊 hub support for the model
 
 Fine-tuned model files can be found here:  [huggingface.co/k4tel/vit-historical-page](https://huggingface.co/k4tel/vit-historical-page) 🔗
 
-Base model repository: [huggingface.co/google/vit-base-patch16-224](https://huggingface.co/google/vit-base-patch16-224) 🔗
+- **Developed by:** Kate L
+- **Funded by ATRIUM:** 
+- **Shared by ATRIUM & UFAL:**
+- **Model type:** finetuned ViT
+- **Base model repository:** [google/vit](https://huggingface.co/google/vit-base-patch16-224) 🔗
+
+#### Training Hyperparameters
+        
+* eval_strategy "epoch"
+* save_strategy "epoch"
+* learning_rate 5e-5
+* per_device_train_batch_size 8
+* per_device_eval_batch_size 8
+* num_train_epochs 3
+* warmup_ratio 0.1
+* logging_steps 10
+* load_best_model_at_end True
+* metric_for_best_model "accuracy"      
 
 ### Data
 
@@ -41,7 +58,18 @@ Training set of the model: **8950** images
 
 - **TEXT_T 📄**:	1346	(13.53%)  - only machine typed text
 
-Evaluation set (10% of the above stats) [20250209-1534_model_1119_3_EVAL.csv](result/tables/20250209-1534_model_1119_3_EVAL.csv) 🔗:	**995** images 
+#### Data preprocessing 
+
+During training the following transforms were applied randomly with a 50% chance:
+
+* transforms.ColorJitter(brightness 0.5)
+* transforms.ColorJitter(contrast 0.5)
+* transforms.ColorJitter(saturation 0.5)
+* transforms.ColorJitter(hue 0.5)
+* transforms.Lambda(lambda img: ImageEnhance.Sharpness(img).enhance(random.uniform(0.5, 1.5)))
+* transforms.Lambda(lambda img: img.filter(ImageFilter.GaussianBlur(radius=random.uniform(0, 2))))
+
+Evaluation set (10% of the above stats): **995** images 
 
 ### Results 📊
 
