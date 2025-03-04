@@ -1,6 +1,6 @@
 # Image processing using ViT - for historical documents
 
-### Goal: This project solves a task of page images classification
+### Goal: solve a task of archive page images classification (for their further content-based processing)
 
 **Scope:** Processing of images, training and evaluation of ViT model,
 input file/directory processing, class (category) results of top
@@ -11,11 +11,10 @@ HF 😊 hub support for the model
 
 Fine-tuned model files can be found here:  [huggingface.co/k4tel/vit-historical-page](https://huggingface.co/k4tel/vit-historical-page) 🔗
 
-- **Developed by:** Kate L
-- **Funded by ATRIUM:** 
-- **Shared by ATRIUM & UFAL:**
-- **Model type:** finetuned ViT
-- **Base model repository:** [google/vit](https://huggingface.co/google/vit-base-patch16-224) 🔗
+- **Developed by** [UFAL](https://ufal.mff.cuni.cz/home-page)
+- **Funded by** [ATRIUM](https://atrium-research.eu/) 
+- **Shared by** [ATRIUM](https://atrium-research.eu/) & [UFAL](https://ufal.mff.cuni.cz/home-page)
+- **Model type:** fine-tuned [ViT of 224x224 pixels resolution](https://huggingface.co/google/vit-base-patch16-224) 🔗
 
 #### Training Hyperparameters
         
